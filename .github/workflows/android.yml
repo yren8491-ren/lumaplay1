@@ -20,9 +20,11 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: ''   # 关键修复：跳过已移除的 tools 包，让 AGP 自己下载所需组件
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v3
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
@@ -35,4 +37,3 @@ jobs:
           name: LumaPlay-debug
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 30
-
