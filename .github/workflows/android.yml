@@ -32,6 +32,10 @@ jobs:
       - name: Unpack Android project
         run: unzip -q LumaPlayAndroid_1.9_CloudBuild_iPhoneReady.zip -d .
 
+      - name: Fix TV catalog grid items
+        run: |
+          sed -i 's/            items(videos, key =/            gridItems(videos, key =/' LumaPlayAndroid/app/src/main/java/com/lumaplay/app/MainActivity.kt
+
       - name: Build debug APK
         run: |
           cd LumaPlayAndroid
@@ -40,7 +44,8 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: LumaPlay10-debug-apk
+          name: LumaPlay-debug-apk
           path: LumaPlayAndroid/**/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+
