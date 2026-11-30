@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'LumaPlayAndroid_1.9_CloudBuild_iPhoneReady.zip'
+      - 'LumaPlay_AuraStyle_DynamicColor_v2.zip'
       - '.github/workflows/android.yml'
 
 jobs:
@@ -30,22 +30,19 @@ jobs:
           gradle-version: '8.9'
 
       - name: Unpack Android project
-        run: unzip -q LumaPlayAndroid_1.9_CloudBuild_iPhoneReady.zip -d .
-
-      - name: Fix TV catalog grid items
-        run: |
-          sed -i 's/            items(videos, key =/            gridItems(videos, key =/' LumaPlayAndroid/app/src/main/java/com/lumaplay/app/MainActivity.kt
+        run: unzip -q LumaPlay_AuraStyle_DynamicColor_v2.zip -d .
 
       - name: Build debug APK
         run: |
-          cd LumaPlayAndroid
+          cd luma_work
           gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: LumaPlay-debug-apk
-          path: LumaPlayAndroid/**/build/outputs/apk/debug/*.apk
+          path: luma_work/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+
 
