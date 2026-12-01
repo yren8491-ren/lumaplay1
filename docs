@@ -1,0 +1,71 @@
+# LumaPlay recovery status
+
+This document distinguishes the earlier 32-file architecture outline from source files physically present in the supplied archives.
+
+## Physically present and retained from the AuraStyle archive
+
+- `settings.gradle.kts`
+- `build.gradle.kts`
+- `gradle.properties`
+- `app/build.gradle.kts`
+- `app/src/main/AndroidManifest.xml`
+- `app/src/main/java/com/lumaplay/app/MainActivity.kt`
+- `app/src/main/java/com/lumaplay/app/EditorialHome.kt`
+- `app/src/main/res/drawable/ic_lumaplay.xml`
+- `.github/workflows/android.yml`
+- `README.md`
+
+The source archive also contains the standard parent directories. The archive integrity test passed.
+
+## Earlier modular architecture outline (reconstruction work remains)
+
+The following were previously discussed as separate files/modules, but were not present as separate source files in either supplied ZIP. Their corresponding behavior must be checked against the current monolithic implementation and rebuilt where absent:
+
+1. `LumaPlayApp.kt` application bootstrap
+2. `PlaybackBridge.kt` playback hand-off state
+3. `data/AppSettings.kt` settings persistence
+4. `data/SourceLoader.kt` source configuration decoding and validation
+5. `data/TvBoxAggregator.kt` multi-source search aggregation
+6. `data/EmbyClient.kt` Emby API client
+7. `data/PlaybackReporter.kt` Emby playback reporting
+8. `data/DanmakuClient.kt` danmaku API client
+9. `player/LumaPlayer.kt` dedicated player screen
+10. `player/DanmakuOverlay.kt` danmaku rendering
+11. `ui/theme/Theme.kt` theme module
+12. `ui/BrowseScreen.kt` browse screen
+13. `ui/DetailsScreen.kt` detail screen
+14. `ui/PlayerScreen.kt` player route/screen
+15. `ui/SourceManageScreen.kt` source management screen
+16. `ui/SettingsScreen.kt` settings screen
+17. `ui/RemoteControlScreen.kt` remote control screen
+18. `ui/TvBoxSearchScreen.kt` multi-source search screen
+19. `app/src/test/.../SourceLoaderTest.kt` source loader tests
+
+The previous conversation's 32-item inventory also included root Gradle files, manifest/resources, CI, `.gitignore`, and multiple UI/data files. This list is a functional reconstruction checklist, not a claim that the old source text was recovered verbatim.
+
+## Known current limitations to validate next
+
+- TVBox compatibility is limited to JSON configurations exposing `sites` and native CMS HTTP APIs; extension runtimes are intentionally not executed.
+- Emby playback reporting and remote-session control are not confirmed as implemented in this recovered baseline.
+- Dedicated danmaku retrieval/rendering and subtitle-track management are not confirmed as implemented.
+- TVBox playlist parsing is limited to direct HTTP(S) play URLs returned by the native API; special player protocols may need adapters.
+- The player is currently hosted in a dialog rather than a dedicated full-screen route.
+- Unit-test source files from the earlier architecture were not present in the supplied archives.
+
+Do not mark any item complete until its source implementation and an appropriate test/build check are present.
+
+
+## Reconstructed modules added in this package
+
+- `data/SourceLoader.kt`: bounded JSON/Base64 config parsing and HTTPS-only config loading.
+- `data/TvBoxAggregator.kt`: concurrent search against native HTTP CMS APIs.
+- `data/AppSettings.kt`: persisted theme/dynamic-color/danmaku preferences; no credentials stored.
+- `data/PlaybackBridge.kt`: one-shot media handoff state.
+- `data/PlaybackReporter.kt`: Emby progress/stopped report request.
+- `data/EmbyRemoteClient.kt`: session listing and pause/resume/stop commands.
+- `data/DanmakuClient.kt`: Dandanplay match and comment retrieval adapter. Requires valid App ID/secret.
+- `player/DanmakuOverlay.kt`: timeline-based scrolling comment overlay composable.
+- `ui/theme/Theme.kt`: Material You dynamic color wrapper.
+- `test/.../SourceLoaderTest.kt`: JSON, Base64, extension-as-data and size validation tests.
+
+These modules compile as part of the Android source set when CI succeeds, but several are library foundations rather than integrated UI features. Do not describe Emby reporting, remote control or danmaku as end-to-end working until they are connected to the player/screens and exercised against real services.
